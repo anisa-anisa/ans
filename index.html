@@ -10,18 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --bg:#15111d; --bg3:#271f35;
-    --ink:#fdf7ee; --muted:#a99cb8; --line:rgba(255,255,255,.10);
-    --gold:#f3c979; --rose:#ea6a85;
-    --r:18px;
-  }
+  :root{--bg:#15111d;--bg3:#271f35;--ink:#fdf7ee;--muted:#a99cb8;--line:rgba(255,255,255,.10);
+        --gold:#f3c979;--rose:#ea6a85;--r:18px}
   html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;-webkit-text-size-adjust:100%}
   body{min-height:100vh;padding:18px 14px 56px;
-    background:
-      radial-gradient(900px 500px at 12% -8%, rgba(234,106,133,.20), transparent 60%),
-      radial-gradient(800px 480px at 95% 4%, rgba(243,201,121,.16), transparent 60%),
-      var(--bg);}
+    background:radial-gradient(900px 500px at 12% -8%, rgba(234,106,133,.20), transparent 60%),
+      radial-gradient(800px 480px at 95% 4%, rgba(243,201,121,.16), transparent 60%),var(--bg)}
   .wrap{max-width:720px;margin:0 auto}
   h1,h2{font-family:"Mitr","Noto Sans Thai",sans-serif;font-weight:600;letter-spacing:.2px}
   header{text-align:center;padding:10px 0 20px}
@@ -31,8 +25,7 @@
      -webkit-background-clip:text;background-clip:text;color:transparent}
   .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
   .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
-        padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);
-        border:1px solid var(--line)}
+        padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
   .chip b{color:var(--gold)}
   .card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
         border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;
@@ -54,9 +47,8 @@
   .btn.danger{background:transparent;border:1px solid rgba(234,106,133,.5);color:var(--rose);box-shadow:none;font-size:14px;padding:11px}
   .row{display:flex;gap:10px}.row>*{flex:1}
   #stage{display:none;text-align:center;padding:6px 0 2px}
-  .tile{display:inline-flex;align-items:center;justify-content:center;
-        width:150px;height:170px;border-radius:24px;margin:6px auto 14px;
-        background:linear-gradient(170deg,#fff6e4,#f3c979 55%,#e9a06f);
+  .tile{display:inline-flex;align-items:center;justify-content:center;width:150px;height:170px;
+        border-radius:24px;margin:6px auto 14px;background:linear-gradient(170deg,#fff6e4,#f3c979 55%,#e9a06f);
         color:#2b1708;font-family:"Mitr",sans-serif;font-size:96px;line-height:1;
         box-shadow:0 26px 50px -22px rgba(243,201,121,.6), inset 0 -6px 0 rgba(0,0,0,.08)}
   .tile.spin{animation:pop .22s ease}
@@ -76,8 +68,7 @@
   .res{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
   .res:last-child{border-bottom:0}
   .res .lt{flex:0 0 46px;height:46px;border-radius:13px;display:grid;place-items:center;
-           font-family:"Mitr",sans-serif;font-size:26px;color:#2b1708;
-           background:linear-gradient(170deg,#fff6e4,#f3c979)}
+           font-family:"Mitr",sans-serif;font-size:26px;color:#2b1708;background:linear-gradient(170deg,#fff6e4,#f3c979)}
   .res .nm{flex:1;min-width:0}
   .res .nm strong{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .res .nm span{font-size:12.5px;color:var(--muted);display:block;line-height:1.5}
@@ -96,7 +87,7 @@
   summary::-webkit-details-marker{display:none}
   summary::before{content:"⚙ ";color:var(--gold)}
   ol.steps{margin:8px 0 0 18px;font-size:13.5px;color:var(--muted);line-height:1.9}
-  ol.steps b{color:var(--ink)}
+  ol.steps b{color:var(--ink)} ol.steps code{background:var(--bg3);padding:1px 6px;border-radius:6px;font-size:12.5px;color:var(--gold)}
   canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:50;display:none}
   .hide{display:none!important}
   .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6ed5a6;margin-right:5px;vertical-align:1px}
@@ -110,7 +101,7 @@
   <header>
     <div class="kicker">ก • ฮ • ลุ้นกัน</div>
     <h1 id="title">จับฉลากตัวอักษร ก.-ฮ.</h1>
-    <div class="chips" id="chips">
+    <div class="chips hide" id="chips">
       <span class="chip">💰 งบไม่เกิน <b id="budgetTxt">200</b> บาท</span>
       <span class="chip">🎁 จับแล้ว <b id="countTxt">–</b>/<span id="poolTxt">44</span></span>
     </div>
@@ -118,11 +109,20 @@
 
   <div id="banner"></div>
 
-  <!-- ===== HOME (no room yet) ===== -->
+  <!-- ===== HOME ===== -->
   <div id="home" class="hide">
     <div class="card">
-      <h2>สร้างห้องจับฉลาก</h2>
-      <p class="sub">กดสร้างครั้งเดียว จะได้ลิงก์สำหรับส่งให้ทุกคน <b>คนที่เปิดลิงก์ไม่ต้องสมัคร ไม่ต้องล็อกอินอะไรเลย</b> ผลจับของทุกคนจะมาโผล่ที่หน้าเดียวกัน</p>
+      <h2>ตั้งห้องจับฉลาก (ทำครั้งเดียว)</h2>
+      <p class="sub">หน้านี้ต้องมีที่เก็บข้อมูลของตัวเองก่อน ใช้ <b>Google Apps Script</b> ซึ่งฟรีและเป็นของคุณเอง ทำตาม 5 ขั้นด้านล่าง แล้วคนอื่น ๆ <b>เปิดลิงก์จับได้เลย ไม่ต้องล็อกอิน ไม่ต้องสมัคร</b></p>
+      <ol class="steps">
+        <li>เปิด <b>script.google.com</b> → New project</li>
+        <li>ลบโค้ดเดิม แล้ววางโค้ดจากไฟล์ <code>apps-script.gs</code> (อยู่ใน repo เดียวกัน) ลงไป</li>
+        <li>กด <b>Deploy → New deployment → Web app</b><br>Execute as: <b>Me</b> · Who has access: <b>Anyone</b></li>
+        <li>กด Deploy แล้วอนุญาตสิทธิ์ (ถ้าเตือน กด Advanced → Go to project)</li>
+        <li>คัดลอก <b>Web app URL</b> (ลงท้าย <code>/exec</code>) มาวางข้างล่างนี้</li>
+      </ol>
+      <label for="apiIn">Web app URL</label>
+      <input id="apiIn" type="text" placeholder="https://script.google.com/macros/s/..../exec" autocomplete="off">
       <label for="cTitle">ชื่องาน</label>
       <input id="cTitle" type="text" maxlength="60" value="จับฉลากตัวอักษร ก.-ฮ." autocomplete="off">
       <label for="cBudget">งบประมาณสูงสุด (บาท)</label>
@@ -133,15 +133,8 @@
         <button class="btn ghost" id="cPoolEasy">เฉพาะ 31 ตัวหาของง่าย</button>
       </div>
       <p class="note" id="cPoolNow" style="text-align:left">กำลังเลือก: ครบ 44 ตัว (ก–ฮ)</p>
-      <button class="btn" id="createBtn">✨ สร้างห้องและรับลิงก์</button>
-      <p class="note" id="cErr"></p>
-      <details>
-        <summary>มีลิงก์ห้องอยู่แล้ว / สร้างอัตโนมัติไม่ได้</summary>
-        <label for="joinIn">วางลิงก์ห้อง หรือรหัสห้องที่นี่</label>
-        <input id="joinIn" type="text" placeholder="เช่น ...#jb-1234567890 หรือ 1234567890" autocomplete="off">
-        <button class="btn ghost" id="joinBtn">เข้าห้องนี้</button>
-        <p class="note" style="text-align:left">ถ้าปุ่มสร้างห้องใช้ไม่ได้ (เครือข่ายบล็อก) เปิด <b>jsonblob.com</b> → กด Create → ใส่ <b>{}</b> → Save → คัดลอกเลขท้าย URL มาวางช่องนี้</p>
-      </details>
+      <button class="btn" id="createBtn">✨ เชื่อมต่อและสร้างห้อง</button>
+      <p class="note" id="cErr" style="text-align:left"></p>
     </div>
   </div>
 
@@ -169,7 +162,7 @@
         <label for="nameIn">ชื่อ / ชื่อเล่นของคุณ</label>
         <input id="nameIn" type="text" maxlength="28" placeholder="เช่น พี่หนึ่ง, น้องมิ้น" autocomplete="off">
         <button class="btn" id="drawBtn">🎲 กดจับฉลาก</button>
-        <p class="note" id="errTxt"></p>
+        <p class="note" id="errTxt" style="text-align:left"></p>
       </div>
       <div id="stage">
         <div class="tile" id="tile">?</div>
@@ -239,14 +232,13 @@
     </div>
   </div>
 
-  <p class="note">ข้อมูลเก็บไว้ออนไลน์ ใครเปิดลิงก์เดียวกันก็เห็นผลเหมือนกัน · ไม่ต้องสมัครสมาชิก</p>
+  <p class="note">ข้อมูลเก็บไว้ใน Google Apps Script ของผู้จัด · คนที่เปิดลิงก์ไม่ต้องล็อกอินหรือสมัครอะไร</p>
 </div>
 
 <script>
 (function(){
   "use strict";
 
-  /* ================= letters ================= */
   var RAW = [
     ["ก","กระเป๋าผ้า, แก้วน้ำ, กาแฟ, กระปุกออมสิน",1],
     ["ข","ขนมปัง, ขนมเปี๊ยะ, ข้าวสาร, ขันน้ำ",1],
@@ -298,49 +290,41 @@
   });
   var BY_ID={}; LET.forEach(function(l){ BY_ID[l.id]=l; });
 
-  /* ================= storage (jsonblob, no signup) ================= */
-  var API = "https://jsonblob.com/api/jsonBlob";
-  var Store = {
-    create: async function(data){
-      var res = await fetch(API, { method:"POST",
-        headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-        body: JSON.stringify(data) });
-      if(!res.ok) throw new Error("สร้างห้องไม่สำเร็จ (HTTP "+res.status+")");
-      var loc = res.headers.get("Location") || res.headers.get("location") || "";
-      var id = loc.split("/").filter(Boolean).pop();
-      if(!id || !/^[A-Za-z0-9_-]+$/.test(id))
-        throw new Error("สร้างห้องได้แต่อ่านรหัสห้องไม่ได้ — ใช้วิธีสำรองด้านล่าง");
-      return id;
-    },
-    read: async function(id){
-      var res = await fetch(API+"/"+encodeURIComponent(id), { headers:{ "Accept":"application/json" }, cache:"no-store" });
-      if(!res.ok) throw new Error("อ่านข้อมูลไม่ได้ (HTTP "+res.status+")");
-      return await res.json();
-    },
-    write: async function(id, data){
-      var res = await fetch(API+"/"+encodeURIComponent(id), { method:"PUT",
-        headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-        body: JSON.stringify(data) });
-      if(!res.ok) throw new Error("บันทึกไม่สำเร็จ (HTTP "+res.status+")");
-      return true;
-    }
-  };
-
-  /* ================= els / state ================= */
   var $=function(id){ return document.getElementById(id); };
-  var roomId=null, data=null, isHost=false, busy=false, current=null,
-      poll=null, lastSync=0, myPicks=[], newPool="all", cPool="all";
+  var API="", ROOM="main", state=null, hostCode="", busy=false, current=null,
+      poll=null, lastSync=0, myToks={}, cPool="all", newPool="all";
 
   function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } }
   function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-
   function esc(s){ return String(s==null?"":s); }
   function banner(html,cls){ $("banner").innerHTML = html ? '<div class="'+(cls||"warn")+'">'+html+'</div>' : ""; }
-  function pool(){ return (data&&data.pool==="easy") ? LET.filter(function(l){return l.easy;}) : LET; }
-  function picks(){ return (data&&data.picks)||{}; }
-  function roomUrl(){ return location.origin+location.pathname+"#jb-"+roomId; }
+  function b64u(s){ return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+  function unb64u(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; return atob(s); }
+  function pool(){ return (state&&state.pool==="easy") ? LET.filter(function(l){return l.easy;}) : LET; }
+  function picks(){ return (state&&state.picks)||{}; }
+  function roomUrl(){
+    return location.origin+location.pathname+"#a="+b64u(API)+(ROOM!=="main"?("&r="+encodeURIComponent(ROOM)):"");
+  }
 
-  /* ================= confetti ================= */
+  /* ---------- api ---------- */
+  function apiGet(){
+    return fetch(API+(API.indexOf("?")<0?"?":"&")+"room="+encodeURIComponent(ROOM)+"&t="+Date.now(),
+      { method:"GET", redirect:"follow" })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
+  }
+  function apiPost(body){
+    body.room=ROOM;
+    return fetch(API, { method:"POST", redirect:"follow",
+        headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify(body) })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
+  }
+  function absorb(res){
+    if(res && res.state){ state=res.state; lastSync=Date.now(); render(); }
+    return res;
+  }
+
+  /* ---------- confetti ---------- */
   function confetti(){
     var c=$("cf"), ctx=c.getContext("2d");
     c.width=innerWidth; c.height=innerHeight; c.style.display="block";
@@ -359,14 +343,13 @@
     })();
   }
 
-  /* ================= inline prompt ================= */
+  /* ---------- inline prompt ---------- */
   function askText(labelTxt, cur){
     var box=document.createElement("div");
     box.style.cssText="position:fixed;inset:0;background:rgba(10,8,16,.82);z-index:60;display:grid;place-items:center;padding:20px";
     var card=document.createElement("div");
     card.style.cssText="background:#1d1828;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;max-width:380px;width:100%";
-    var t=document.createElement("div");
-    t.style.cssText="font-size:14px;font-weight:600;margin-bottom:10px"; t.textContent=labelTxt;
+    var t=document.createElement("div"); t.style.cssText="font-size:14px;font-weight:600;margin-bottom:10px"; t.textContent=labelTxt;
     var inp=document.createElement("input"); inp.maxLength=60; inp.value=cur||"";
     inp.style.cssText="width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#271f35;color:#fdf7ee";
     var row=document.createElement("div"); row.style.cssText="display:flex;gap:10px;margin-top:12px";
@@ -386,50 +369,47 @@
 
   function copy(text, btn, done){
     var old=btn.textContent;
-    function flash(msg){ btn.textContent=msg; setTimeout(function(){ btn.textContent=old; },1800); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ flash(done||"คัดลอกแล้ว ✓"); })
-        .catch(function(){ fallback(); });
-    } else fallback();
+    function flash(m){ btn.textContent=m; setTimeout(function(){ btn.textContent=old; },1800); }
     function fallback(){
       var ta=document.createElement("textarea"); ta.value=text;
-      ta.style.cssText="position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta);
-      ta.select();
+      ta.style.cssText="position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select();
       try{ document.execCommand("copy"); flash(done||"คัดลอกแล้ว ✓"); }
       catch(e){ flash("คัดลอกไม่ได้ — กดค้างเลือกข้อความเอง"); }
       ta.remove();
     }
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(function(){ flash(done||"คัดลอกแล้ว ✓"); }).catch(fallback);
+    else fallback();
   }
 
-  /* ================= render ================= */
+  /* ---------- render ---------- */
   function render(){
-    if(!data) return;
-    $("title").textContent = data.title || "จับฉลากตัวอักษร ก.-ฮ.";
-    document.title = (data.title||"จับฉลาก ก.-ฮ.") + " · งบไม่เกิน " + (data.budget||200) + " บาท";
-    $("budgetTxt").textContent = data.budget||200;
-    $("budgetTxt2").textContent = data.budget||200;
+    if(!state) return;
+    $("title").textContent = state.title || "จับฉลากตัวอักษร ก.-ฮ.";
+    document.title = (state.title||"จับฉลาก ก.-ฮ.")+" · งบไม่เกิน "+(state.budget||200)+" บาท";
+    $("budgetTxt").textContent = state.budget||200;
+    $("budgetTxt2").textContent = state.budget||200;
 
     var P=pool(), pk=picks();
     $("poolTxt").textContent = P.length;
-    var list = Object.keys(pk).map(function(k){
-        var base=BY_ID[k]||{}; var v=pk[k]||{};
-        return { id:k, i:(v.i!=null?v.i:base.i), ch:v.ch||base.ch, name:v.name||"", gift:v.gift||"", ts:v.ts||0 };
-      }).filter(function(r){ return r.name; });
+    var list=Object.keys(pk).map(function(k){
+      var b=BY_ID[k]||{}, v=pk[k]||{};
+      return { id:k, i:(v.i!=null?v.i:b.i), ch:v.ch||b.ch, name:v.name||"", gift:v.gift||"", ts:v.ts||0 };
+    }).filter(function(r){ return r.name; });
     $("countTxt").textContent = list.length;
 
-    var byTime = list.slice().sort(function(a,b){ return b.ts-a.ts; });
+    var byTime=list.slice().sort(function(a,b){ return b.ts-a.ts; });
     var el=$("resList"); el.innerHTML="";
-    $("resSub").textContent = byTime.length
-      ? "จับไปแล้ว "+byTime.length+" คน · เรียงจากคนล่าสุด"
-      : "ยังไม่มีใครจับเลย — เป็นคนแรกสิ!";
+    $("resSub").textContent = byTime.length ? "จับไปแล้ว "+byTime.length+" คน · เรียงจากคนล่าสุด"
+                                            : "ยังไม่มีใครจับเลย — เป็นคนแรกสิ!";
     byTime.forEach(function(r){
       var d=document.createElement("div"); d.className="res";
       var lt=document.createElement("div"); lt.className="lt"; lt.textContent=r.ch||"?";
       var nm=document.createElement("div"); nm.className="nm";
       var st=document.createElement("strong"); st.textContent=r.name;
-      var sp=document.createElement("span"); sp.textContent = r.gift ? "🎁 "+r.gift : "ยังไม่ระบุของขวัญ";
+      var sp=document.createElement("span"); sp.textContent=r.gift?("🎁 "+r.gift):"ยังไม่ระบุของขวัญ";
       nm.appendChild(st); nm.appendChild(sp); d.appendChild(lt); d.appendChild(nm);
-      if(myPicks.indexOf(r.id)>=0 || isHost){
+      if(myToks[r.id] || hostCode){
         var bt=document.createElement("button"); bt.textContent="แก้ของขวัญ";
         bt.onclick=function(){ editGift(r); }; d.appendChild(bt);
       }
@@ -450,138 +430,93 @@
     $("drawBtn").textContent = left ? "🎲 กดจับฉลาก" : "ตัวอักษรหมดแล้ว 🎉";
     $("drawBtn").disabled = !left || busy;
 
-    $("syncTxt").innerHTML = '<span class="dot'+(lastSync?'':' off')+'"></span>' +
-      (lastSync ? "ข้อมูลล่าสุด "+new Date(lastSync).toLocaleTimeString("th-TH")+" · อัปเดตเองทุก 5 วินาที" : "ยังไม่ได้ซิงก์");
+    $("syncTxt").innerHTML='<span class="dot'+(lastSync?"":" off")+'"></span>'+
+      (lastSync ? "ข้อมูลล่าสุด "+new Date(lastSync).toLocaleTimeString("th-TH")+" · อัปเดตเองทุก 5 วินาที"
+                : "ยังไม่ได้ซิงก์");
 
-    if(isHost){
-      $("adminBox").classList.remove("hide");
-      $("hostUnlock").classList.add("hide");
-      if(document.activeElement!==$("tIn")) $("tIn").value = data.title||"";
-      if(document.activeElement!==$("bIn")) $("bIn").value = data.budget||200;
-      $("poolNow").textContent = "กำลังใช้: " + (data.pool==="easy" ? "31 ตัวหาของง่าย" : "ครบ 44 ตัว (ก–ฮ)");
+    if(hostCode){
+      $("adminBox").classList.remove("hide"); $("hostUnlock").classList.add("hide");
+      if(document.activeElement!==$("tIn")) $("tIn").value=state.title||"";
+      if(document.activeElement!==$("bIn")) $("bIn").value=state.budget||200;
+      $("poolNow").textContent="กำลังใช้: "+(state.pool==="easy"?"31 ตัวหาของง่าย":"ครบ 44 ตัว (ก–ฮ)");
     }
   }
 
-  /* ================= sync ================= */
-  async function refresh(silent){
-    if(!roomId) return;
-    try{
-      var d = await Store.read(roomId);
-      if(d && typeof d==="object"){
-        if(!d.picks) d.picks={};
-        data=d; lastSync=Date.now(); banner(""); render();
-      }
-    }catch(e){
+  /* ---------- sync ---------- */
+  function refresh(silent){
+    if(!API) return Promise.resolve();
+    return apiGet().then(function(res){
+      if(res && res.state){ state=res.state; lastSync=Date.now(); banner(""); render(); }
+    }).catch(function(e){
+      lastSync=0;
       if(!silent) banner("ซิงก์ข้อมูลไม่ได้: "+esc(e.message)+" — กดรีเฟรชอีกครั้ง");
-      lastSync=0; render();
-    }
+      render();
+    });
   }
 
-  /* write with merge: read latest, apply(fn), put, verify */
-  async function mutate(apply, verify){
-    var fresh = await Store.read(roomId);
-    if(!fresh || typeof fresh!=="object") throw new Error("ข้อมูลห้องเสียหาย");
-    if(!fresh.picks) fresh.picks={};
-    var out = apply(fresh);
-    if(out===false) return false;
-    await Store.write(roomId, fresh);
-    await new Promise(function(r){ setTimeout(r, 350); });
-    var after = await Store.read(roomId);
-    if(!after.picks) after.picks={};
-    data=after; lastSync=Date.now(); render();
-    return verify ? verify(after) : true;
-  }
-
-  /* ================= draw ================= */
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+  /* ---------- draw ---------- */
   function spin(cb){
     var all=pool(), n=0, tile=$("tile");
     var iv=setInterval(function(){
-      tile.textContent = all[Math.floor(Math.random()*all.length)].ch;
+      tile.textContent=all[Math.floor(Math.random()*all.length)].ch;
       tile.classList.remove("spin"); void tile.offsetWidth; tile.classList.add("spin");
       if(++n>16){ clearInterval(iv); cb(); }
     },75);
   }
 
-  $("drawBtn").onclick = async function(){
+  $("drawBtn").onclick=function(){
     $("errTxt").textContent="";
     var name=$("nameIn").value.trim().replace(/\s+/g," ");
     if(!name){ $("errTxt").textContent="ใส่ชื่อก่อนนะ"; $("nameIn").focus(); return; }
 
     busy=true; $("drawBtn").disabled=true; $("drawBtn").textContent="กำลังสุ่ม…";
-    await refresh(true);
-
-    var pk=picks();
-    var dupKey=Object.keys(pk).filter(function(k){
-      return pk[k] && pk[k].name && pk[k].name.toLowerCase()===name.toLowerCase(); })[0];
-    if(dupKey){
-      busy=false;
-      $("errTxt").textContent='มีชื่อ "'+name+'" จับไปแล้ว (ได้ '+(pk[dupKey].ch||"?")+') — ถ้าชื่อซ้ำกันจริง ใส่ชื่อเล่นให้ต่างกันนะ';
-      render(); return;
-    }
-
     $("form").classList.add("hide"); $("stage").style.display="block";
     $("stageOk").textContent=""; $("stageName").textContent=""; $("stageHint").textContent=""; $("giftIn").value="";
 
-    var won=null, err=null;
-    for(var attempt=0; attempt<5 && !won; attempt++){
-      var free = pool().filter(function(l){ return !(picks()[l.id]&&picks()[l.id].name); });
-      if(!free.length){ err=new Error("ตัวอักษรถูกจับไปครบแล้ว"); break; }
-      var cand = shuffle(free.slice())[0];
-      try{
-        var ok = await mutate(function(fresh){
-          if(fresh.picks[cand.id] && fresh.picks[cand.id].name) return false;
-          fresh.picks[cand.id] = { i:cand.i, ch:cand.ch, name:name, gift:"", ts:Date.now() };
-          return true;
-        }, function(after){
-          var p=after.picks[cand.id];
-          return !!(p && p.name && p.name.toLowerCase()===name.toLowerCase());
-        });
-        if(ok) won=cand;
-        else await new Promise(function(r){ setTimeout(r, 250+Math.random()*450); });
-      }catch(e){ err=e; break; }
-    }
-
-    busy=false;
-    if(!won){
-      $("stage").style.display="none"; $("form").classList.remove("hide");
-      $("errTxt").textContent = err ? esc(err.message) : "มีคนจับตัวนั้นพร้อมกัน ลองกดอีกครั้ง";
-      render(); return;
-    }
-
-    current={ id:won.id, name:name, ch:won.ch };
-    myPicks.push(won.id); lsSet("slk_"+roomId, JSON.stringify(myPicks));
-    spin(function(){
-      $("tile").textContent=won.ch;
-      $("stageName").textContent = name+' ได้ตัว "'+won.ch+'"';
-      $("stageHint").textContent="";
-      var b=document.createElement("b"); b.textContent="ไอเดียของขวัญ: ";
-      $("stageHint").appendChild(b);
-      $("stageHint").appendChild(document.createTextNode(won.hint));
-      $("stageOk").textContent='ซื้อของที่ขึ้นต้นด้วย "'+won.ch+'" งบไม่เกิน '+(data.budget||200)+" บาท 🎁";
-      confetti();
+    apiPost({ action:"draw", name:name }).then(function(res){
+      absorb(res); busy=false;
+      if(!res.ok){
+        $("stage").style.display="none"; $("form").classList.remove("hide");
+        var m = res.reason==="dup" ? 'มีชื่อ "'+name+'" จับไปแล้ว (ได้ '+esc(res.ch)+') — ถ้าชื่อซ้ำกันจริง ใส่ชื่อเล่นให้ต่างกันนะ'
+              : res.reason==="full" ? "ตัวอักษรถูกจับไปครบแล้ว"
+              : res.reason==="busy" ? "มีคนกดพร้อมกัน ลองกดอีกครั้ง"
+              : "จับไม่สำเร็จ ลองอีกครั้ง";
+        $("errTxt").textContent=m; render(); return;
+      }
+      var won=BY_ID[res.id]||{ ch:res.ch, hint:"" };
+      current={ id:res.id, name:name, ch:res.ch };
+      myToks[res.id]=res.tok; lsSet("slk_tok_"+API+ROOM, JSON.stringify(myToks));
+      spin(function(){
+        $("tile").textContent=res.ch;
+        $("stageName").textContent=name+' ได้ตัว "'+res.ch+'"';
+        $("stageHint").textContent="";
+        var b=document.createElement("b"); b.textContent="ไอเดียของขวัญ: ";
+        $("stageHint").appendChild(b);
+        $("stageHint").appendChild(document.createTextNode(won.hint||""));
+        $("stageOk").textContent='ซื้อของที่ขึ้นต้นด้วย "'+res.ch+'" งบไม่เกิน '+(state.budget||200)+" บาท 🎁";
+        confetti();
+      });
+      render();
+    }).catch(function(e){
+      busy=false; $("stage").style.display="none"; $("form").classList.remove("hide");
+      $("errTxt").textContent="ติดต่อเซิร์ฟเวอร์ไม่ได้: "+esc(e.message); render();
     });
-    render();
   };
 
-  function setGift(id, v){
-    return mutate(function(fresh){
-      if(!fresh.picks[id]) return false;
-      fresh.picks[id].gift=String(v).slice(0,60); return true;
-    });
-  }
   function editGift(r){
     askText("ของขวัญที่จะซื้อ (สำหรับ "+r.name+")", r.gift).then(function(v){
       if(v===null) return;
-      setGift(r.id,v).catch(function(e){ banner("บันทึกไม่สำเร็จ: "+esc(e.message)); });
+      apiPost({ action:"gift", id:r.id, gift:v, tok:myToks[r.id]||"", hostCode:hostCode })
+        .then(absorb).catch(function(e){ banner("บันทึกไม่สำเร็จ: "+esc(e.message)); });
     });
   }
   $("saveGift").onclick=function(){
     if(!current) return;
     var btn=$("saveGift"); btn.disabled=true;
-    setGift(current.id, $("giftIn").value.trim()).then(function(){
-      btn.textContent="บันทึกแล้ว ✓"; setTimeout(function(){ btn.textContent="บันทึกของขวัญ"; btn.disabled=false; },1600);
-    }).catch(function(e){ btn.disabled=false; banner("บันทึกไม่สำเร็จ: "+esc(e.message)); });
+    apiPost({ action:"gift", id:current.id, gift:$("giftIn").value.trim(), tok:myToks[current.id]||"", hostCode:hostCode })
+      .then(function(res){ absorb(res); btn.textContent="บันทึกแล้ว ✓";
+        setTimeout(function(){ btn.textContent="บันทึกของขวัญ"; btn.disabled=false; },1600); })
+      .catch(function(e){ btn.disabled=false; banner("บันทึกไม่สำเร็จ: "+esc(e.message)); });
   };
   $("againBtn").onclick=function(){
     current=null; $("stage").style.display="none"; $("form").classList.remove("hide");
@@ -590,114 +525,107 @@
 
   $("copyBtn").onclick=function(){
     var pk=picks();
-    var list=Object.keys(pk).map(function(k){ var b=BY_ID[k]||{}; var v=pk[k]||{};
-        return { i:(v.i!=null?v.i:b.i), ch:v.ch||b.ch, name:v.name, gift:v.gift }; })
+    var list=Object.keys(pk).map(function(k){ var b=BY_ID[k]||{}, v=pk[k]||{};
+      return { i:(v.i!=null?v.i:b.i), ch:v.ch||b.ch, name:v.name, gift:v.gift }; })
       .filter(function(r){ return r.name; }).sort(function(a,b){ return a.i-b.i; });
-    var txt=(data.title||"จับฉลากตัวอักษร ก.-ฮ.")+" (งบไม่เกิน "+(data.budget||200)+" บาท)\n\n"+
+    var txt=(state.title||"จับฉลากตัวอักษร ก.-ฮ.")+" (งบไม่เกิน "+(state.budget||200)+" บาท)\n\n"+
       (list.length? list.map(function(r){ return "• "+r.ch+" = "+r.name+(r.gift?" ("+r.gift+")":""); }).join("\n") : "ยังไม่มีใครจับ")+
       "\n\nจับแล้ว "+list.length+"/"+pool().length+" ตัวอักษร\n"+roomUrl();
-    copy(txt, $("copyBtn"));
+    copy(txt,$("copyBtn"));
   };
   $("refreshBtn").onclick=function(){ refresh(false); };
-  $("copyLink").onclick=function(){ copy(roomUrl(), $("copyLink")); };
-  $("hideShare").onclick=function(){ $("shareCard").classList.add("hide"); lsSet("slk_hide_"+roomId,"1"); };
+  $("copyLink").onclick=function(){ copy(roomUrl(),$("copyLink")); };
+  $("hideShare").onclick=function(){ $("shareCard").classList.add("hide"); lsSet("slk_hide_"+ROOM,"1"); };
 
-  /* ================= host ================= */
+  /* ---------- host ---------- */
   $("hcBtn").onclick=function(){
     var v=$("hcIn").value.trim();
-    if(data && data.hostCode && v && v.toLowerCase()===String(data.hostCode).toLowerCase()){
-      isHost=true; lsSet("slk_host_"+roomId,"1"); $("hcErr").textContent=""; render();
-    } else $("hcErr").textContent="รหัสไม่ถูกต้อง";
+    if(!v){ $("hcErr").textContent="ใส่รหัสก่อน"; return; }
+    $("hcErr").textContent="กำลังตรวจสอบ…";
+    apiPost({ action:"config", hostCode:v, title:(state&&state.title)||"" }).then(function(res){
+      if(res.ok){ hostCode=v; lsSet("slk_host_"+ROOM,v); $("hcErr").textContent=""; absorb(res); }
+      else $("hcErr").textContent="รหัสไม่ถูกต้อง";
+    }).catch(function(e){ $("hcErr").textContent="ตรวจสอบไม่ได้: "+esc(e.message); });
   };
   $("poolAll").onclick=function(){ newPool="all"; $("poolNow").textContent="กำลังจะบันทึกเป็น: ครบ 44 ตัว (ก–ฮ)"; };
   $("poolEasy").onclick=function(){ newPool="easy"; $("poolNow").textContent="กำลังจะบันทึกเป็น: 31 ตัวหาของง่าย"; };
   $("saveCfg").onclick=function(){
-    var t=$("tIn").value.trim().slice(0,60)||"จับฉลากตัวอักษร ก.-ฮ.";
-    var b=Math.max(1,Math.min(1000000, parseInt(String($("bIn").value).replace(/[^0-9]/g,""),10)||200));
     var btn=$("saveCfg"); btn.disabled=true;
-    mutate(function(fresh){ fresh.title=t; fresh.budget=b; fresh.pool=newPool; return true; })
-      .then(function(){ btn.textContent="บันทึกแล้ว ✓"; setTimeout(function(){ btn.textContent="บันทึกการตั้งค่า"; btn.disabled=false; },1600); })
+    apiPost({ action:"config", hostCode:hostCode,
+      title:$("tIn").value.trim().slice(0,60)||"จับฉลากตัวอักษร ก.-ฮ.",
+      budget:String($("bIn").value).replace(/[^0-9]/g,"")||"200", pool:newPool })
+      .then(function(res){ absorb(res); btn.textContent=res.ok?"บันทึกแล้ว ✓":"ไม่มีสิทธิ์";
+        setTimeout(function(){ btn.textContent="บันทึกการตั้งค่า"; btn.disabled=false; },1600); })
       .catch(function(e){ btn.disabled=false; banner("บันทึกไม่สำเร็จ: "+esc(e.message)); });
   };
   $("resetBtn").onclick=function(){
-    askText('พิมพ์คำว่า  ล้าง  เพื่อยืนยันการลบผลทั้งหมด (ย้อนกลับไม่ได้)','').then(function(v){
+    askText("พิมพ์คำว่า  ล้าง  เพื่อยืนยันการลบผลทั้งหมด (ย้อนกลับไม่ได้)","").then(function(v){
       if(v!=="ล้าง") return;
-      mutate(function(fresh){ fresh.picks={}; return true; }).then(function(){
-        myPicks=[]; lsSet("slk_"+roomId,"[]"); banner("ล้างผลทั้งหมดแล้ว","ok");
+      apiPost({ action:"reset", hostCode:hostCode }).then(function(res){
+        absorb(res); myToks={}; lsSet("slk_tok_"+API+ROOM,"{}");
+        banner(res.ok?"ล้างผลทั้งหมดแล้ว":"ไม่มีสิทธิ์ล้างข้อมูล", res.ok?"ok":"warn");
       }).catch(function(e){ banner("ล้างไม่สำเร็จ: "+esc(e.message)); });
     });
   };
-  $("backupBtn").onclick=function(){ copy(JSON.stringify(data,null,2), $("backupBtn")); };
+  $("backupBtn").onclick=function(){ copy(JSON.stringify(state,null,2),$("backupBtn")); };
 
-  /* ================= create / join ================= */
-  function randCode(){
-    var s="abcdefghjkmnpqrstuvwxyz23456789", o="";
-    for(var i=0;i<6;i++) o+=s[Math.floor(Math.random()*s.length)];
-    return o;
-  }
+  /* ---------- setup ---------- */
   $("cPoolAll").onclick=function(){ cPool="all"; $("cPoolNow").textContent="กำลังเลือก: ครบ 44 ตัว (ก–ฮ)"; };
   $("cPoolEasy").onclick=function(){ cPool="easy"; $("cPoolNow").textContent="กำลังเลือก: 31 ตัวหาของง่าย"; };
 
-  $("createBtn").onclick=async function(){
-    var btn=$("createBtn"); btn.disabled=true; btn.textContent="กำลังสร้าง…"; $("cErr").textContent="";
-    var code=randCode();
-    var seed={ v:1,
-      title: $("cTitle").value.trim().slice(0,60)||"จับฉลากตัวอักษร ก.-ฮ.",
-      budget: Math.max(1,Math.min(1000000, parseInt(String($("cBudget").value).replace(/[^0-9]/g,""),10)||200)),
-      pool: cPool, hostCode: code, picks:{}, created: Date.now() };
-    try{
-      var id = await Store.create(seed);
-      lsSet("slk_host_"+id,"1"); lsSet("slk_showcode_"+id, code);
-      location.hash="#jb-"+id; boot();
-    }catch(e){
-      btn.disabled=false; btn.textContent="✨ สร้างห้องและรับลิงก์";
-      $("cErr").textContent = esc(e.message)+" — ลองอีกครั้ง หรือใช้วิธีสำรองด้านล่าง";
+  $("createBtn").onclick=function(){
+    var url=$("apiIn").value.trim();
+    $("cErr").textContent="";
+    if(!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec/.test(url)){
+      $("cErr").textContent="ลิงก์ไม่ถูกต้อง ต้องเป็น Web app URL ของ Apps Script ที่ลงท้ายด้วย /exec"; return;
     }
-  };
-  $("joinBtn").onclick=function(){
-    var v=$("joinIn").value.trim();
-    var m=v.match(/([0-9]{6,})\s*$/) || v.match(/#jb-([A-Za-z0-9_-]+)/) || v.match(/jsonBlob\/([A-Za-z0-9_-]+)/);
-    var id = m ? m[1] : (/^[A-Za-z0-9_-]+$/.test(v) ? v : null);
-    if(!id){ $("cErr").textContent="อ่านรหัสห้องจากข้อความนี้ไม่ได้"; return; }
-    location.hash="#jb-"+id; boot();
+    var btn=$("createBtn"); btn.disabled=true; btn.textContent="กำลังเชื่อมต่อ…";
+    API=url; ROOM="main";
+    apiPost({ action:"init", title:$("cTitle").value.trim().slice(0,60),
+              budget:String($("cBudget").value).replace(/[^0-9]/g,"")||"200", pool:cPool })
+    .then(function(res){
+      if(!res.ok) throw new Error(res.reason||"ตอบกลับผิดพลาด");
+      hostCode=res.hostCode||""; lsSet("slk_host_"+ROOM, hostCode);
+      lsSet("slk_showcode_"+ROOM, hostCode);
+      location.hash="#a="+b64u(API);
+      boot();
+    })
+    .catch(function(e){
+      btn.disabled=false; btn.textContent="✨ เชื่อมต่อและสร้างห้อง";
+      $("cErr").textContent="เชื่อมต่อไม่สำเร็จ: "+esc(e.message)+
+        " — ตรวจว่าตอน Deploy เลือก Who has access เป็น Anyone แล้ว และคัดลอก URL ที่ลงท้าย /exec";
+    });
   };
 
-  /* ================= boot ================= */
-  async function boot(){
+  /* ---------- boot ---------- */
+  function boot(){
     if(poll){ clearInterval(poll); poll=null; }
-    var m = (location.hash||"").match(/^#jb-([A-Za-z0-9_-]+)$/);
-    roomId = m ? m[1] : null;
+    var h=location.hash||"", m=h.match(/[#&]a=([A-Za-z0-9\-_]+)/), rm=h.match(/[#&]r=([^&]+)/);
+    API=""; ROOM = rm ? decodeURIComponent(rm[1]) : "main";
+    if(m){ try{ API=unb64u(m[1]); }catch(e){ API=""; } }
 
-    if(!roomId){
-      $("home").classList.remove("hide"); $("room").classList.add("hide");
-      $("chips").classList.add("hide");
+    if(!API){
+      $("home").classList.remove("hide"); $("room").classList.add("hide"); $("chips").classList.add("hide");
       return;
     }
-    $("home").classList.add("hide"); $("room").classList.remove("hide");
-    $("chips").classList.remove("hide");
+    $("home").classList.add("hide"); $("room").classList.remove("hide"); $("chips").classList.remove("hide");
 
-    try{ myPicks = JSON.parse(lsGet("slk_"+roomId,"[]"))||[]; }catch(e){ myPicks=[]; }
-    isHost = lsGet("slk_host_"+roomId,"")==="1";
+    try{ myToks=JSON.parse(lsGet("slk_tok_"+API+ROOM,"{}"))||{}; }catch(e){ myToks={}; }
+    hostCode = lsGet("slk_host_"+ROOM,"");
     $("linkTxt").textContent = roomUrl();
-    if(lsGet("slk_hide_"+roomId,"")==="1") $("shareCard").classList.add("hide");
-    var showCode = lsGet("slk_showcode_"+roomId,"");
-    if(showCode){ $("hostCodeBox").classList.remove("hide"); $("hostCodeTxt").textContent=showCode; }
+    if(lsGet("slk_hide_"+ROOM,"")==="1") $("shareCard").classList.add("hide");
+    var sc=lsGet("slk_showcode_"+ROOM,"");
+    if(sc){ $("hostCodeBox").classList.remove("hide"); $("hostCodeTxt").textContent=sc; }
 
-    try{
-      data = await Store.read(roomId);
-      if(!data || typeof data!=="object") throw new Error("ไม่พบห้องนี้");
-      if(!data.picks) data.picks={};
-      lastSync=Date.now(); newPool = data.pool||"all"; render();
-    }catch(e){
-      data={ title:"จับฉลากตัวอักษร ก.-ฮ.", budget:200, pool:"all", picks:{} };
-      banner("เปิดห้องนี้ไม่ได้: "+esc(e.message)+" — ตรวจลิงก์อีกครั้ง หรือกลับไป <a href=\"./\" style=\"color:#f3c979\">สร้างห้องใหม่</a>");
-      render(); return;
-    }
-    poll = setInterval(function(){ if(!busy && !document.hidden) refresh(true); }, 5000);
-    document.addEventListener("visibilitychange", function(){ if(!document.hidden && !busy) refresh(true); });
+    state={ title:"จับฉลากตัวอักษร ก.-ฮ.", budget:200, pool:"all", picks:{} };
+    render();
+    refresh(false).then(function(){
+      poll=setInterval(function(){ if(!busy && !document.hidden) refresh(true); },5000);
+    });
+    document.addEventListener("visibilitychange",function(){ if(!document.hidden && !busy) refresh(true); });
   }
 
-  $("nameIn").addEventListener("keydown", function(e){ if(e.key==="Enter") $("drawBtn").click(); });
+  $("nameIn").addEventListener("keydown",function(e){ if(e.key==="Enter") $("drawBtn").click(); });
   window.addEventListener("hashchange", boot);
   boot();
 })();
