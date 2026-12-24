@@ -141,20 +141,6 @@
   <!-- ===== ROOM ===== -->
   <div id="room" class="hide">
 
-    <div class="card" id="shareCard">
-      <h2>ลิงก์ของห้องนี้</h2>
-      <p class="sub">ส่งลิงก์นี้ให้ทุกคน เปิดได้เลยไม่ต้องล็อกอิน</p>
-      <div class="linkbox" id="linkTxt"></div>
-      <div class="row">
-        <button class="btn ghost" id="copyLink">📋 คัดลอกลิงก์</button>
-        <button class="btn ghost" id="hideShare">ซ่อนกล่องนี้</button>
-      </div>
-      <div id="hostCodeBox" class="hide">
-        <p class="note" style="text-align:left;margin-top:14px">รหัสผู้จัด (เก็บไว้ ใช้ปลดล็อกการตั้งค่าในเครื่องอื่น):</p>
-        <div class="linkbox"><span class="code" id="hostCodeTxt"></span></div>
-      </div>
-    </div>
-
     <div class="card" id="drawCard">
       <h2>จับฉลากของคุณ</h2>
       <p class="sub">ใส่ชื่อแล้วกดจับ ระบบจะสุ่มตัวอักษรที่ยังไม่มีใครได้ — <b>หนึ่งตัวอักษรต่อหนึ่งคน ไม่ซ้ำกัน</b> แล้วไปหาของขวัญที่ขึ้นต้นด้วยอักษรนั้น</p>
@@ -533,8 +519,6 @@
     copy(txt,$("copyBtn"));
   };
   $("refreshBtn").onclick=function(){ refresh(false); };
-  $("copyLink").onclick=function(){ copy(roomUrl(),$("copyLink")); };
-  $("hideShare").onclick=function(){ $("shareCard").classList.add("hide"); lsSet("slk_hide_"+ROOM,"1"); };
 
   /* ---------- host ---------- */
   $("hcBtn").onclick=function(){
@@ -611,10 +595,6 @@
 
     try{ myToks=JSON.parse(lsGet("slk_tok_"+API+ROOM,"{}"))||{}; }catch(e){ myToks={}; }
     hostCode = lsGet("slk_host_"+ROOM,"");
-    $("linkTxt").textContent = roomUrl();
-    if(lsGet("slk_hide_"+ROOM,"")==="1") $("shareCard").classList.add("hide");
-    var sc=lsGet("slk_showcode_"+ROOM,"");
-    if(sc){ $("hostCodeBox").classList.remove("hide"); $("hostCodeTxt").textContent=sc; }
 
     state={ title:"จับฉลากตัวอักษร ก.-ฮ.", budget:200, pool:"all", picks:{} };
     render();
